@@ -31,7 +31,7 @@ npm test          # run unit/parser/outline tests
 - **Required test coverage**: Nested `<g>` groups, elements without `id`, live edit updates, and malformed/incomplete XML (must not throw).
 - **NEVER** edit compiled output (`dist/` or `out/`) manually.
 - **NEVER** use `any`, `@ts-ignore`, or `test.skip`.
-- **NEVER** commit directly to `main` or run `git push --force`. Use `feat/<scope>`, `fix/<scope>`, `docs/<scope>`.
+- **NEVER** commit directly to `main` or run `git push --force`. Always work on a separate branch.
 
 ## 4. Living Rules & AI Audit Log
 
