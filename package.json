@@ -1,0 +1,32 @@
+{
+  "name": "lab2-vscode-svg",
+  "displayName": "Lab2 SVG Badge & Outline",
+  "description": "Displays [] badge on .svg files in Explorer and provides native SVG Outline navigation.",
+  "version": "0.1.0",
+  "publisher": "lab2-team",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.6"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {},
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit -p tsconfig.json && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.85.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
