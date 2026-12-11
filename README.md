@@ -161,13 +161,20 @@ export interface SvgOutlineNode {
 
 ---
 
-## 五、常用命令与协作规范
+## 五、安装、启动调试与协作规范
 
-```bash
-npm install       # 安装开发依赖
-npm run compile   # 编译 TypeScript 到 dist/
-npm run check     # 类型检查 + 运行测试（提交 PR 前必跑）
-```
+### 安装与 F5 调试启动步骤
+1. 安装依赖并编译：
+   ```bash
+   npm install       # 安装开发依赖（@types/vscode、typescript、tsx）
+   npm run compile   # 编译 TypeScript 到 dist/
+   npm run check     # 类型检查 + 运行测试（提交 PR 前必跑）
+   ```
+2. 使用 VSCode 打开本仓库目录 `lab2-vscode-svg/`。
+3. 按 **F5**（或打开 *Run and Debug* 面板运行 **Run Extension**）：
+   - 会自动执行 `npm: compile` 任务；
+   - 启动新的 **Extension Development Host** 窗口并默认打开 `examples/` 目录；
+   - 在左侧 Explorer 查看 `sample.svg` 右侧是否显示 `[]` 标记，点击打开后在左下角 **Outline** 视图查看嵌套大纲并点击跳转源码。
 
 - 所有人必须先阅读 [AGENTS.md](./AGENTS.md)（Claude Code 自动读取 [CLAUDE.md](./CLAUDE.md)）。
 - 人工发现并修正 AI 错误时，必须记录到 [doc/ai-log.md](./doc/ai-log.md)。

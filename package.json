@@ -18,6 +18,7 @@
   "main": "./dist/extension.js",
   "contributes": {},
   "scripts": {
+    "vscode:prepublish": "npm run compile",
     "compile": "tsc -p tsconfig.json",
     "watch": "tsc -watch -p tsconfig.json",
     "test": "node --import tsx --test tests/*.test.ts",
