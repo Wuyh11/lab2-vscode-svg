@@ -2,6 +2,34 @@
 
 仓库地址：https://github.com/Wuyh11/lab2-vscode-svg
 
+**[A.3 架构与模式分析](doc/analysis.md) · [示例源码](examples/sample.svg) · [AI 协作记录](doc/ai-log.md)**
+
+## 运行与验收
+
+使用 VS Code 1.85 及以上、Node.js 20.6 及以上和 npm。在仓库根目录运行以下命令。
+
+```sh
+npm ci
+npm run check
+npm run compile
+```
+
+用 VS Code 打开仓库根目录，按 F5 选择 **Run Extension**。[调试配置](.vscode/launch.json) 先编译扩展，再在新开的 Extension Development Host 中打开 `examples/`。如只看到图片，右键 `sample.svg`，选择 **打开方式 → 文本编辑器**，或从命令面板执行 **Reopen Editor With… → Text Editor**。可将右下角语言设为 XML。
+
+### 文件标记
+
+下图来自隔离的扩展开发窗口。把样例复制到测试目录，另建 `notes.txt` 和名为 `folder.svg` 的目录，可核对右侧的 `[]` 只出现在 SVG 文件旁。若看不到标记，请检查设置 `explorer.decorations.badges`。
+
+![真实 Explorer 截图，只有 sample.svg 显示方括号](doc/images/member6-badge.png)
+
+### 原生大纲与源码定位
+
+展开 Explorer 底部的 **Outline**，沿 `svg → g#flowchart → g#node-start` 单击 `rect#start`，光标应落在第 4 行第 7 列。下一行无 ID 的文本显示为 `text`。在副本中把 `start` 改成 `edited`，不保存即可观察更新。暂时删去结束标签时大纲可清空，补全后恢复。
+
+![VS Code 扩展开发窗口，Outline 选中 rect#start，编辑器定位到第 4 行](doc/images/member6-outline.png)
+
+---
+
 > **团队协作说明**：本仓库面向 6 人使用 AI Agent 并行开发。每个人在启动 Agent 前，请先确保 Agent 阅读了 [AGENTS.md](./AGENTS.md) 和下方属于自己的**任务卡**，严格遵守“文件边界 + 接口契约 + 验收命令”，避免多人并行产生冲突。
 
 ---
@@ -163,18 +191,7 @@ export interface SvgOutlineNode {
 
 ## 五、安装、启动调试与协作规范
 
-### 安装与 F5 调试启动步骤
-1. 安装依赖并编译：
-   ```bash
-   npm install       # 安装开发依赖（@types/vscode、typescript、tsx）
-   npm run compile   # 编译 TypeScript 到 dist/
-   npm run check     # 类型检查 + 运行测试（提交 PR 前必跑）
-   ```
-2. 使用 VSCode 打开本仓库目录 `lab2-vscode-svg/`。
-3. 按 **F5**（或打开 *Run and Debug* 面板运行 **Run Extension**）：
-   - 会自动执行 `npm: compile` 任务；
-   - 启动新的 **Extension Development Host** 窗口并默认打开 `examples/` 目录；
-   - 在左侧 Explorer 查看 `sample.svg` 右侧是否显示 `[]` 标记，点击打开后在左下角 **Outline** 视图查看嵌套大纲并点击跳转源码。
+安装、编译、F5 调试及两项功能截图见[运行与验收](#运行与验收)。
 
 - 所有人必须先阅读 [AGENTS.md](./AGENTS.md)（Claude Code 自动读取 [CLAUDE.md](./CLAUDE.md)）。
 - 人工发现并修正 AI 错误时，必须记录到 [doc/ai-log.md](./doc/ai-log.md)。
