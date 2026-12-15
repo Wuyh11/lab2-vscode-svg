@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">
+  <g id="labels">
+    <text x="20" y="45">No id on this text</text>
+    <text id="named-label" x="20" y="95">Named label</text>
+    <rect x="15" y="110" width="220" height="25" fill="#ddd" />
+  </g>
+</svg>
